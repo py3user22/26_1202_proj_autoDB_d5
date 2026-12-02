@@ -6,7 +6,7 @@ $pass = 'secret_password';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass);
-    echo "Connected to MySQL successfully!<br>";
+    // echo "Connected to MySQL successfully!<br>";
 } catch (PDOException $e) {
     echo "Connection failed: " . $e->getMessage();
 }

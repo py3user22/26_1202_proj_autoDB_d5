@@ -1,9 +1,43 @@
-<?php 
-
+<?php
+session_start();
 require_once 'ydbConnectTest1202.php';
+
+// create global variables
 $auth = "<sup><i><u>Author:</u></i></sup>";
 $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
 
+
+if (isset($_POST['email']) && isset($_POST['password'])) {
+    $email = trim($_POST['email']);
+    $password = $_POST['password'];
+
+    if ($email === '' || $password === '') {
+        $_SESSION['error'] = "Email and password are required";
+        header("Location: login1202.php");
+        return;
+    }
+
+    // Look up matching email and password directly in the users table
+    $stmt = $pdo->prepare('SELECT id, username, email FROM users WHERE email = :em AND password = :pw');
+    $stmt->execute(array(
+        ':em' => $email,
+        ':pw' => $password
+    ));
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($row !== false) {
+        $_SESSION['name'] = $row['username'];
+        $_SESSION['email'] = $row['email'];
+        $_SESSION['user_id'] = $row['id'];
+        $_SESSION['success'] = "Logged in.";
+        header("Location: index1202.php");
+        return;
+    } else {
+        $_SESSION['error'] = "Incorrect email or password";
+        header("Location: login1202.php");
+        return;
+    }
+}
 // $na = htmlentities($row['name']);
 // $em = htmlentities($row['email']);
 // $pa = htmlentities($row['password']);
@@ -22,7 +56,6 @@ $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
         .par4 {    color: darkblue;    }
         .span1 {    color: orange;    }
         .div1 {    
-            padding: 30px 15px 10px 10px;
             border: 1px solid darkblue;
             padding: 2px 5px 2px 5px;
             width: fit-content;
@@ -46,13 +79,18 @@ $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
     
     <h2><b>Please Log In</b></h2>
     <div class="div1"> 
-
+        <?php
+            if (isset($_SESSION['error'])) {
+            echo '<p style="color:red">' . htmlentities($_SESSION['error']) . "</p>\n";
+            unset($_SESSION['error']);
+            }
+        ?>
         <form method="post">  
             <p>  
-                UserName:&emsp;<input type="text" name="name" value=""> <br><br>
-                Password:&emsp;<input type="password" name="password" value="">
+                Email:&emsp;&emsp;<input type="text" name="email"> <br><br>
+                Password:&emsp;<input type="password" name="password" id="password">
             </p>
-            <button type="submit" class="but1">Log In</button>
+            <input type="submit" class="but1" value="Log In">
             <a href="bRead1202.php">Cancel</a>
 
         </form>

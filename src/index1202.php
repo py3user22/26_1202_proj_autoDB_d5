@@ -1,5 +1,5 @@
 <?php 
-
+session_start();
 require_once 'ydbConnectTest1202.php';
 $auth = "<sup><i><u>Author:</u></i></sup>";
 $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
@@ -17,6 +17,7 @@ $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
         .par3 {    border: 3px solid darkgreen; width: 35%; margin: 2px;  }
         .par4 {    color: darkblue;    }
         .span1 {    color: orange;    }
+        .div1 {    margin: 20px; border: 1px solid green; padding: 5px 15px 5px 5px;    }
     </style>
     <title>26.1202 index1202 homepage</title>
 </head>
@@ -32,23 +33,26 @@ $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
     <a href="cUpdate1202.php">&rarr; cUpdate1202 </a> <br><br>
     
     <a href="dDelete1202.php">&rarr; dDelete1202 </a> <br><br>
-    
-    
-    <div class="div1"></div>
-
-    <div class="div2"></div>
-
-    <div class="div3"></div>
-
-    <div class="div4"></div>
-
-    <p class="par1"></p>
-
-
-
-
+  
     <p class="par2"></p>
-    <p class="par3"></p>
+    <p class="par3"></p>   <br><br>
+
+    <h2><b>Welcome to the Automobiles Database </b></h2>
+
+    <div class="div1">
+
+        Make | Model | Year | Mileage | Action w/ two href's <br><br>
+
+        // insert table data here <br><br>
+
+        <a href="aCreate1202.php">Add New Entry</a><br><br>
+
+        <a href="eLogout1202.php">Logout</a>
+
+
+    </div>
+
+
     <br><br><br><br>
     <p class="par4">    <?= $auth; echo $logo1; ?>    </p>
 
