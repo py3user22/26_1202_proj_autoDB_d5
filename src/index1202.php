@@ -13,9 +13,10 @@ $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
 
+        .par2 {    border: 2px solid green; width: 25%; margin: 2px;  }
+        .par3 {    border: 3px solid darkgreen; width: 35%; margin: 2px;  }
         .par4 {    color: darkblue;    }
         .span1 {    color: orange;    }
-
     </style>
     <title>26.1202 index1202 homepage</title>
 </head>
@@ -43,10 +44,12 @@ $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
 
     <p class="par1"></p>
 
+
+
+
     <p class="par2"></p>
-
     <p class="par3"></p>
-
+    <br><br><br><br>
     <p class="par4">    <?= $auth; echo $logo1; ?>    </p>
 
     <a href="#topg" id="botpg" class="span1"><sup>&rarr; Link to page top</a></sup> <br><br>
