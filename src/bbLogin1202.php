@@ -38,9 +38,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
         return;
     }
 }
-// $na = htmlentities($row['name']);
-// $em = htmlentities($row['email']);
-// $pa = htmlentities($row['password']);
+
 ?>
 
 <!DOCTYPE html>
@@ -50,29 +48,20 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>26.1202 read mysql tables </title>
     <style>
-
         .par2 {    border: 2px solid green; width: 25%; margin: 2px;  }
         .par3 {    border: 3px solid darkgreen; width: 35%; margin: 2px;  }
         .par4 {    color: darkblue;    }
         .span1 {    color: orange;    }
-        .div1 {    
-            border: 1px solid darkblue;
-            padding: 2px 5px 2px 5px;
-            width: fit-content;
-        }
-
+        .div1 {    border: 1px solid darkblue; padding: 2px 5px 2px 5px; width: fit-content;    }
     </style>    
 </head>
 <body>
     
     <br><br>
-
     <a href="#botpg" id="topg" class="span1"><sup>&rarr; Link to page end</a></sup> <br><br>
-
     <a href="index1202.php">&rarr; index1202 </a> <br><br>
-
    
-    <p>Use this page as Welcome page to link to Login page </p>
+    <p>Login page to access the index1202 after login only </p>
     <p class="par2"></p>
     <p class="par3"></p>
     <br><br><br><br>
