@@ -48,22 +48,45 @@ if ( isset($_SESSION['success'])) {
   
     <p class="par2"></p>
     <p class="par3"></p>   <br><br>
-
     <h2><b>Welcome to the Automobiles Database </b></h2>
+    <div class="div2">
 
-    <div class="div1">
+        <?php 
+        
+            echo('<table border="1">'."\n");
+            $stmt = $pdo->query("SELECT email, password, id FROM users");
+            while ( $row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                echo "<tr><td>";
+                echo(htmlentities($row['email']));
+                echo "</td><td>";
+                echo(htmlentities($row['password']));
+                echo "</td><td>";
 
-        Make | Model | Year | Mileage | Action w/ two href's <br><br>
+                echo('<a href="edit1202.php?id='.$row['id'].'">Edit</a> / ' );
+                echo('<a href="delete1202.php?id='.$row['id'].'">Delete</a>' );
 
-        // insert table data here <br><br>
-
-        <a href="aCreate1202.php">Add New Entry</a><br><br>
-
-        <a href="eLogout1202.php">Logout</a>
-
+                echo("\n</form>\n");
+                echo("</td></tr>\n");
+            }        
+        ?>
+        </table>
 
     </div>
 
+
+
+
+
+    <br><br><br><br>
+    <p class="par2"></p>
+    <p class="par3"></p>   
+    <h2><b>Welcome to the Automobiles Database </b></h2>
+    <div class="div1">
+        Make | Model | Year | Mileage | Action w/ two href's <br><br>
+        // PH -- insert table data here --Psuedocode template <br><br>
+        <a href="aCreate1202.php">Add New Entry</a><br><br>
+        <a href="eLogout1202.php">Logout</a>
+    </div>    
 
     <br><br><br><br>
     <p class="par4">    <?= $auth; echo $logo1; ?>    </p>
