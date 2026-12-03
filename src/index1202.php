@@ -1,8 +1,20 @@
 <?php 
 session_start();
 require_once 'ydbConnectTest1202.php';
+
+// create global variables here
 $auth = "<sup><i><u>Author:</u></i></sup>";
 $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
+
+if ( isset($_SESSION['error'])) {
+    echo '<p style="color:red">' .$_SESSION['error']."</p>\n";
+    unset($_SESSION['error']);
+}
+
+if ( isset($_SESSION['success'])) {
+    echo '<p style="color:darkgreen">' .$_SESSION['success']."</p>\n";
+    unset($_SESSION['success']);
+}
 
 ?>
 
