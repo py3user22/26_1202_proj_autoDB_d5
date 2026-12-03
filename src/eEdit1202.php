@@ -31,6 +31,31 @@ if ( $row === false ) {
     return;
 }
 
-
+$nam = htmlentities($row['name']);
+$emi = htmlentities($row['email']);
+$pas = htmlentities($row['password']);
+$user_id = $row['id']
 
 ?>
+
+<div> 
+
+    <p class="">Edit User </p>
+
+        <form>
+
+            Name: <input type="text" name="name" value="<?= $nam ?>">  <br><br>
+
+            Email: <input type="text" name="email" value="<?= $emi ?>">  <br><br>
+
+            Password: <input type="text" name="password" value="<?= $pas ?>">  <br><br>
+
+            <input type="hidden" name="user_id" value="<?= $user_id ?>"> <br><br>
+
+            <input type="submit" value="update">
+            <a href="index1202.php">Cancel</a>
+
+        </form>
+
+
+</div>

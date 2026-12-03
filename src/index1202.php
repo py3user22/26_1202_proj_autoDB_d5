@@ -64,7 +64,7 @@ if ( isset($_SESSION['success'])) {
                 echo(htmlentities($row['password']));
                 echo "</td><td>";
 
-                echo('<a href="edit1202.php?id='.$row['id'].'">Edit</a> / ' );
+                echo('<a href="eEdit1202.php?id='.$row['id'].'">Edit</a> / ' );
                 echo('<a href="delete1202.php?id='.$row['id'].'">Delete</a>' );
 
                 echo("\n</form>\n");
