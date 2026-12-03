@@ -37,3 +37,5 @@ INSERT INTO users (username, email, password) VALUES
 ('UMSI', 'umsi@umich.edu', 'php123'),
 ('admin1202', 'admin1202@example.com', 'admin1202');
 
+INSERT INTO autos (make, model, year, mileage) VALUES 
+('Nissan', 'Juke', 2013, 36000);

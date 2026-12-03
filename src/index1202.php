@@ -29,7 +29,7 @@ if ( isset($_SESSION['success'])) {
         .par3 {    border: 3px solid darkgreen; width: 35%; margin: 2px;  }
         .par4 {    color: darkblue;    }
         .span1 {    color: orange;    }
-        .div1 {    margin: 20px; border: 1px solid green; padding: 5px 15px 5px 5px;    }
+        .div1 {    margin: 20px; border: 1px solid green; padding: 5px 15px 5px 5px; width: fit-content;   }
     </style>
     <title>26.1202 index1202 homepage</title>
 </head>
@@ -70,6 +70,9 @@ if ( isset($_SESSION['success'])) {
             }        
         ?>
         </table>
+        <br><br>
+        <a href="aCreate1202.php">Add New Entry</a><br><br>
+        <a href="eLogout1202.php">Logout</a>    
 
     </div>
 
