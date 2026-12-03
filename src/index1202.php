@@ -38,7 +38,9 @@ if ( isset($_SESSION['success'])) {
 
     <a href="#botpg" id="topg" class="span1"><sup>&rarr; Link to page end</a></sup> <br><br>
 
-    <a href="aCreate1202.php" id="topg">&rarr; aCreate1202 </a> <br><br>
+    <a href="aCreate1202.php">&rarr; aCreate1202 </a> <br><br>
+
+    <a href="aaCreateAuto1203.php">&rarr; aaCreateAuto1203 </a> <br><br>
 
     <a href="bRead1202.php">&rarr; bRead1202 </a> <br><br>
     
@@ -112,7 +114,7 @@ if ( isset($_SESSION['success'])) {
         ?>
         </table>
         <br><br>
-        <a href="aCreate1202.php">Add New Entry</a><br><br>
+        <a href="aaCreateAuto1203.php">Add New Entry</a><br><br>
         <a href="eLogout1202.php">Logout</a>    
 
     </div>

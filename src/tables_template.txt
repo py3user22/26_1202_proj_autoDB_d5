@@ -39,3 +39,21 @@ INSERT INTO users (username, email, password) VALUES
 
 INSERT INTO autos (make, model, year, mileage) VALUES 
 ('Nissan', 'Juke', 2013, 36000);
+
+
+if ( isset($_POST['name']) && isset($_POST['email']) && isset($_POST['password']) ) {
+
+    $sql = "INSERT INTO autos (make, model, year, mileage) VALUES (:make, :model, :year, :mileage)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(array(
+        ':make' => $_POST['make'],
+        ':model' => $_POST['model'],
+        ':year' => $_POST['year'],
+        ':mileage' => $_POST['mileage']
+        )  
+    );
+    $_SESSION['success'] = 'Auto Record added ok!';
+    header( 'Location: index1202.php' );
+    return;
+}
+
