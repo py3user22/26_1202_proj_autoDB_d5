@@ -84,12 +84,42 @@ if ( isset($_SESSION['success'])) {
     <p class="par2"></p>
     <p class="par3"></p>   
     <h2><b>Welcome to the Automobiles Database </b></h2>
-    <div class="div1">
-        Make | Model | Year | Mileage | Action w/ two href's <br><br>
-        // PH -- insert table data here --Psuedocode template <br><br>
+    <div class="div2">
+
+        <?php 
+        
+            echo('<table border="1">'."\n");
+            $stmt = $pdo->query("SELECT make, model, year, mileage, autos_id FROM autos");
+            while ( $row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                echo "<tr><td>";
+                echo(htmlentities($row['make']));
+                echo "</td><td>";
+                echo(htmlentities($row['model']));
+                echo "</td><td>";
+                echo "</td><td>";
+                echo(htmlentities($row['year']));
+                echo "</td><td>";
+                echo "</td><td>";
+                echo(htmlentities($row['mileage']));
+                echo "</td><td>";
+
+                echo('<a href="edit1202.php?id='.$row['autos_id'].'">Edit</a> / ' );
+                echo('<a href="delete1202.php?id='.$row['autos_id'].'">Delete</a>' );
+
+                echo("\n</form>\n");
+                echo("</td></tr>\n");
+            }        
+        ?>
+        </table>
+        <br><br>
         <a href="aCreate1202.php">Add New Entry</a><br><br>
-        <a href="eLogout1202.php">Logout</a>
-    </div>    
+        <a href="eLogout1202.php">Logout</a>    
+
+    </div>
+
+
+
+
 
     <br><br><br><br>
     <p class="par4">    <?= $auth; echo $logo1; ?>    </p>

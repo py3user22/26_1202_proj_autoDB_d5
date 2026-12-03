@@ -1,8 +1,25 @@
 <?php 
-
+session_start();
 require_once 'ydbConnectTest1202.php';
+
+// create global variables here
 $auth = "<sup><i><u>Author:</u></i></sup>";
 $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
+
+if ( isset($_POST['name']) && isset($_POST['email']) && isset($_POST['password']) ) {
+
+    $sql = "INSERT INTO users (username, email, password) VALUES (:name, :email, :password)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(array(
+        ':name' => $_POST['name'],
+        ':email' => $_POST['email'],
+        ':password' => $_POST['password'] )  
+    );
+    $_SESSION['success'] = 'Record added ok!';
+    header( 'Location: index1202.php' );
+    return;
+}
+
 
 ?>
 
@@ -30,14 +47,28 @@ $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
 
     <a href="index1202.php">&rarr; index1202 </a> <br><br>
 
-    <p class="par2"></p>
-
     <p class="par3"></p>
+    <p class="par2"></p><br><br>
 
+    <h2><i><b>Add A New User </b></i> </h2>
+
+        <form method="post">  
+            <p> 
+                Username:&emsp;&emsp;<input type="text" name="name"> <br><br>
+                Email:&emsp;&emsp;<input type="text" name="email"> <br><br>
+                Password:&emsp;<input type="password" name="password" id="password">
+            </p>
+            <input type="submit" class="but1" value="Add New">
+            <a href="bRead1202.php">Cancel</a>
+
+        </form>    
+
+
+    <br><br><br><br>
+    <p class="par2"></p>
+    <p class="par3"></p>
     <p class="par4">    <?= $auth; echo $logo1; ?>    </p>
-
     <a href="#topg" id="botpg" class="span1"><sup>&rarr; Link to page top</a></sup> <br><br>
-   
 
 </body>
 </html>
