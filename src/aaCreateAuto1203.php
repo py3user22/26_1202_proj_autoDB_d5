@@ -6,7 +6,7 @@ require_once 'ydbConnectTest1202.php';
 $auth = "<sup><i><u>Author:</u></i></sup>";
 $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
 
-if ( isset($_POST['name']) && isset($_POST['email']) && isset($_POST['password']) ) {
+if ( isset($_POST['make']) && isset($_POST['model']) && isset($_POST['year']) && isset($_POST['mileage']) ) {
 
     $sql = "INSERT INTO autos (make, model, year, mileage) VALUES (:make, :model, :year, :mileage)";
     $stmt = $pdo->prepare($sql);
