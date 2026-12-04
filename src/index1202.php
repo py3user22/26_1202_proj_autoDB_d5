@@ -59,6 +59,9 @@ if ( isset($_SESSION['success'])) {
             $stmt = $pdo->query("SELECT email, password, id FROM users");
             while ( $row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 echo "<tr><td>";
+                echo(($row['id']));
+                echo "</td><td>";
+                echo "<tr><td>";
                 echo(htmlentities($row['email']));
                 echo "</td><td>";
                 echo(htmlentities($row['password']));

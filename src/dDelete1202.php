@@ -8,7 +8,7 @@ $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
 
 if ( isset($_POST['delete']) && isset($_POST['id']) ) {
 
-    $sql = "DELETE FROM users WHERE user_id = :zip";
+    $sql = "DELETE FROM users WHERE id = :zip";
     $stmt = $pdo->prepare($sql);
     $stmt->execute(array(':zip' => $_POST['id']));
 
@@ -18,14 +18,14 @@ if ( isset($_POST['delete']) && isset($_POST['id']) ) {
 
 }
 
-if ( ! isset($_GET['user_id']) ) {
+if ( ! isset($_GET['id']) ) {
     
     $_SESSION['error'] = "Missing user id";
     header('Location: index1202.php');
     return;
 }
 
-$stmt = $pdo->prepare("SELECT name, user_id FROM users WHERE user_id = :xyz");
+$stmt = $pdo->prepare("SELECT username, id FROM users WHERE id = :xyz");
 $stmt->execute(array(":xyz" => $_GET['id']));
 $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -65,7 +65,7 @@ if ( $row === false ) {
     <p class="par3"></p> <br><br>
 
     <p>
-        Confirm: Deleting <?= htmlentities($row['name']) ?> 
+        Confirm: Deleting <?= htmlentities($row['username']) ?> 
 
         <form method="post"> 
 
