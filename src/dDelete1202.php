@@ -1,8 +1,40 @@
 <?php 
 
 require_once 'ydbConnectTest1202.php';
+session_start();
+
 $auth = "<sup><i><u>Author:</u></i></sup>";
 $logo1 = "J&ell;&delta;&bigcup;&delta;_G.";
+
+if ( isset($_POST['delete']) && isset($_POST['id']) ) {
+
+    $sql = "DELETE FROM users WHERE user_id = :zip";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(array(':zip' => $_POST['id']));
+
+    $_SESSION['success'] = 'Record deleted';
+    header( 'Location: index1202.php' );
+    return;
+
+}
+
+if ( ! isset($_GET['user_id']) ) {
+    
+    $_SESSION['error'] = "Missing user id";
+    header('Location: index1202.php');
+    return;
+
+}
+
+$stmt = $pdo->prepare("SELECT name, user_id FROM users WHERE user_id = :xyz");
+$stmt->execute(array(":xyz" => $_GET['user_id']));
+$row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if ( $row === false ) {
+    $_SESSION['error'] = 'Bad value for user id';
+    header('Location: index1202.php');
+    return;
+}
 
 ?>
 
