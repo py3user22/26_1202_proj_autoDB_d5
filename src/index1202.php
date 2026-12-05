@@ -30,6 +30,9 @@ if ( isset($_SESSION['success'])) {
         .par4 {    color: darkblue;    }
         .span1 {    color: orange;    }
         .div1 {    margin: 20px; border: 1px solid green; padding: 5px 15px 5px 5px; width: fit-content;   }
+        .table {    background-color: bisque; border: 1px solid black; margin: 8px; border-radius: 0 15px 0 0; }
+        .table th {    border: 1px solid black; color: blue; padding: 3px; border-radius: 0 15px 0 15px;   }
+        .table td {    border: 1px solid blue; color: darkviolet; padding: 2px 3px 2px 3px; text-align: center;  }
     </style>
     <title>26.1202 index1202 homepage</title>
 </head>
@@ -55,13 +58,17 @@ if ( isset($_SESSION['success'])) {
 
         <?php 
         
-            echo('<table border="1">'."\n");
+            echo('<table class="table">'."\n");
+
+            // Add the column headers here (outside the loop)
+            echo "<tr><th>ID</th><th>Email</th><th>Password</th><th>Action</th></tr>\n";
+
             $stmt = $pdo->query("SELECT email, password, id FROM users");
+            
             while ( $row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 echo "<tr><td>";
                 echo(($row['id']));
                 echo "</td><td>";
-                echo "<tr><td>";
                 echo(htmlentities($row['email']));
                 echo "</td><td>";
                 echo(htmlentities($row['password']));
@@ -70,7 +77,6 @@ if ( isset($_SESSION['success'])) {
                 echo('<a href="eEdit1202.php?id='.$row['id'].'">Edit</a> / ' );
                 echo('<a href="dDelete1202.php?id='.$row['id'].'">Delete</a>' );
 
-                echo("\n</form>\n");
                 echo("</td></tr>\n");
             }        
         ?>
